@@ -24,11 +24,12 @@ export function FoundationsLesson({ onMastered, mastered }) {
           'Verstehen, warum ein Feld ohne Berührung wirken kann',
         ]}
       />
-      <ContentSection eyebrow="OHNE VORWISSEN" title="Physik beginnt mit Beobachtung">
+      <ContentSection eyebrow="ZUR ORIENTIERUNG" title="Zuerst ein Bild aus dem Alltag">
         <p className="course-lead">
-          Du musst für diesen Kurs keine Formeln auswendig können. Beginne mit vier Fragen:
-          Was ist geladen? Wie bewegt es sich? Welche Kraft wirkt darauf? Und in welchem Feld befindet es sich?
+          Du musst nicht wissen, was Ladung, Geschwindigkeit oder ein Feld bedeutet. Stell dir vor, du schiebst einen Ball: Dein Schub ist die Kraft.
+          Ein Magnet kann ohne Berührung auf ihn wirken – das ist ein Feld.
         </p>
+        <p className="course-small-note">Die Symbole q, v, F, E und B sind später nur Abkürzungen. Du musst sie nicht auswendig können.</p>
         <FoundationsExplorer />
       </ContentSection>
       <ContentSection title="Ein Feld ist ein Wirkungsraum">

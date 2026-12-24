@@ -21,9 +21,9 @@ export default function CourseOverview({ completed, currentLesson, onNavigate, o
     <div className="course-overview">
       <section className="course-hero">
         <div className="course-hero-copy">
-          <span className="course-eyebrow"><span /> PHYSIK VON GRUND AUF · BERLIN LK</span>
+          <span className="course-eyebrow"><span /> SANFT STARTEN · OHNE VORWISSEN</span>
           <h1>Von null zur<br /><em>Lorentzkraft.</em></h1>
-          <p>Kein Fachportal, das dich mit Formeln überflutet. Sondern ein Lernweg, der dich Schritt für Schritt zu einem sicheren Verständnis und prüfungsrelevanten Anwendungen führt.</p>
+          <p>Du musst nichts über Physik wissen. Wir beginnen mit einem Bild aus dem Alltag und führen dich Schritt für Schritt zur Lorentzkraft – ohne Formeln am Anfang.</p>
           <div className="course-hero-actions">
             <button type="button" className="course-button course-button-primary course-button-large" onClick={() => allComplete ? onExam() : onNavigate(nextLesson.id)}>
               {allComplete ? 'Prüfungstraining starten' : completedCount > 0 ? `Weiter mit: ${nextLesson.navTitle}` : 'Mit Lektion 1 starten'}
@@ -58,6 +58,25 @@ export default function CourseOverview({ completed, currentLesson, onNavigate, o
           <div className="hero-visual-note"><Target size={18} /><span>Du bestimmst das Tempo.<br /><strong>Jeder Check baut auf dem vorherigen auf.</strong></span></div>
         </div>
       </section>
+
+      <details className="course-orientation" id="sanfter-start">
+        <summary>
+          <span>?</span>
+          <span><strong>Noch unsicher?</strong><small>Kurz in Alltagssprache orientieren</small></span>
+          <ArrowRight size={17} />
+        </summary>
+        <div className="course-orientation-body">
+          <p>Du musst nichts wissen. Diese drei Bilder reichen für den Anfang:</p>
+          <div className="orientation-examples">
+            <article><span>Du schiebst einen Ball.</span><strong>= Kraft</strong><p>Dein Schub verändert die Bewegung.</p></article>
+            <article><span>Ein Magnet zieht ohne Berührung.</span><strong>= Feld</strong><p>Die Wirkung ist unsichtbar, aber messbar.</p></article>
+            <article><span>Teilchen stoßen sich ab oder an.</span><strong>= Ladung</strong><p>Plus und Minus beschreiben die elektrische Eigenschaft.</p></article>
+          </div>
+          <button type="button" className="course-button course-button-primary" onClick={() => onNavigate('grundlagen')}>
+            Sanft zu Lektion 1 <ArrowRight size={17} />
+          </button>
+        </div>
+      </details>
 
       <section className="course-how-it-works">
         <article><span><BookOpen size={20} /></span><div><strong>1. Kurz verstehen</strong><p>Lernziel, Alltagsbild und eine klare Erklärung – keine Formelwüste.</p></div></article>
