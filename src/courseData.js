@@ -1,0 +1,91 @@
+export const LESSONS = [
+  {
+    id: 'grundlagen',
+    number: 1,
+    phase: 'Ankommen',
+    navTitle: 'Felder verstehen',
+    title: 'Was ist überhaupt ein Feld?',
+    shortTitle: 'Grundbegriffe & Felder',
+    duration: 8,
+    summary: 'Ladung, Bewegung, Kraft und Feld – die vier Bausteine ohne Fachjargon.',
+  },
+  {
+    id: 'elektrisches-feld',
+    number: 2,
+    phase: 'Grundlagen',
+    navTitle: 'Elektrisches Feld',
+    title: 'Wie ein elektrisches Feld wirkt',
+    shortTitle: 'Kraft durch Elektrizität',
+    duration: 12,
+    summary: 'Feldstärke, Kraft und Beschleunigung – mit einem einfachen Plattenkondensator.',
+  },
+  {
+    id: 'magnetfeld',
+    number: 3,
+    phase: 'Grundlagen',
+    navTitle: 'Magnetfeld & Rechte Hand',
+    title: 'Das Magnetfeld und seine Richtung',
+    shortTitle: 'Richtungen sicher bestimmen',
+    duration: 12,
+    summary: 'Feld Symbole lesen und die Rechte-Hand-Regel Schritt für Schritt anwenden.',
+  },
+  {
+    id: 'lorentzkraft',
+    number: 4,
+    phase: 'Lorentzkraft',
+    navTitle: 'Die Lorentzkraft',
+    title: 'Die Lorentzkraft verstehen',
+    shortTitle: 'Kraftbetrag & Winkel',
+    duration: 15,
+    summary: 'Von der Richtungsregel zur Formel – inklusive Sonderfällen und Helix.',
+  },
+  {
+    id: 'kreisbahn',
+    number: 5,
+    phase: 'Lorentzkraft',
+    navTitle: 'Kreisbahn & Helix',
+    title: 'Warum Teilchen eine Kreisbahn fliegen',
+    shortTitle: 'Bahnen herleiten',
+    duration: 18,
+    summary: 'Zentripetalkraft, Bahngleichung und Umlaufzeit in verständlichen Schritten.',
+  },
+  {
+    id: 'spezifische-ladung',
+    number: 6,
+    phase: 'Lorentzkraft',
+    navTitle: 'e/m bestimmen',
+    title: 'Die spezifische Ladung e/m',
+    shortTitle: 'Vom Experiment zum Wert',
+    duration: 15,
+    summary: 'Beschleunigungsspannung und Kreisradius zu einem messbaren Ergebnis verbinden.',
+  },
+  {
+    id: 'anwendungen',
+    number: 7,
+    phase: 'Praxis & Prüfung',
+    navTitle: 'Anwendungen verstehen',
+    title: 'Technik mit Physik erklären',
+    shortTitle: 'Filter, Massenspektrometer, Hall',
+    duration: 15,
+    summary: 'Drei Anwendungen als Überlagerung der schon gelernten Prinzipien verstehen.',
+  },
+  {
+    id: 'experimente',
+    number: 8,
+    phase: 'Praxis & Prüfung',
+    navTitle: 'Experimentieren & messen',
+    title: 'Vom Modell zum echten Messwert',
+    shortTitle: 'Experimente & Auswertung',
+    duration: 18,
+    summary: 'Versuchsabläufe, Stromleiter, Millikan und eine vollständige Messwertauswertung.',
+  },
+];
+
+export const getLesson = (id) => LESSONS.find((lesson) => lesson.id === id);
+export const getAdjacentLessons = (id) => {
+  const index = LESSONS.findIndex((lesson) => lesson.id === id);
+  return {
+    previous: index > 0 ? LESSONS[index - 1] : null,
+    next: index < LESSONS.length - 1 ? LESSONS[index + 1] : null,
+  };
+};

@@ -1,0 +1,1069 @@
+/* Shared, component-scoped styles for the formula book and exam trainer. */
+.formula-book,
+.exam-trainer {
+  --exam-ink: #173c35;
+  --exam-accent: #3f7463;
+  --exam-accent-dark: #285649;
+  --exam-muted: #65756e;
+  --exam-line: #dce5df;
+  --exam-cream: #fbfaf6;
+  --exam-paper: #ffffff;
+  --exam-soft: #f1f5f0;
+  box-sizing: border-box;
+  color: var(--exam-ink);
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  line-height: 1.55;
+}
+
+.formula-book *,
+.exam-trainer * {
+  box-sizing: border-box;
+}
+
+.formula-book button,
+.exam-trainer button,
+.formula-book input,
+.exam-trainer input,
+.formula-book textarea,
+.exam-trainer textarea {
+  font: inherit;
+}
+
+.formula-book button,
+.exam-trainer button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.formula-book button:focus-visible,
+.exam-trainer button:focus-visible,
+.formula-book input:focus-visible,
+.exam-trainer input:focus-visible,
+.exam-trainer textarea:focus-visible {
+  outline: 3px solid #8ab7a5;
+  outline-offset: 3px;
+}
+
+/* Formula book */
+.formula-book {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--exam-line);
+  border-radius: 22px;
+  background: var(--exam-cream);
+  box-shadow: 0 16px 45px rgba(23, 60, 53, .06);
+}
+
+.formula-book-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--exam-line);
+}
+
+.formula-book-eyebrow,
+.exam-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--exam-accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .13em;
+}
+
+.formula-book-header h2,
+.exam-hero h2 {
+  margin: 12px 0 10px;
+  color: var(--exam-ink);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-size: clamp(27px, 4vw, 39px);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+}
+
+.formula-book-header p,
+.exam-hero p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--exam-muted);
+  font-size: 14px;
+}
+
+.formula-book-print,
+.exam-formula-button,
+.exam-restart-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border: 1px solid var(--exam-line);
+  border-radius: 9px;
+  color: var(--exam-accent-dark);
+  background: var(--exam-paper);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.formula-book-print:hover,
+.exam-formula-button:hover,
+.exam-restart-button:hover {
+  border-color: #a9c2b6;
+  background: var(--exam-soft);
+}
+
+.formula-book-constants {
+  margin-top: 25px;
+  padding: 18px 20px;
+  border-radius: 13px;
+  background: var(--exam-ink);
+  color: #fff;
+}
+
+.formula-book-section-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 14px;
+}
+
+.formula-book-section-label > span {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.formula-book-section-label small {
+  color: #b6cbc1;
+  font-size: 11px;
+}
+
+.formula-book-constant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.formula-book-constant {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: baseline;
+  padding: 12px 14px;
+  border: 1px solid rgba(196, 220, 207, .2);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .055);
+}
+
+.formula-book-constant strong {
+  grid-row: span 2;
+  color: #d8edbd;
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.formula-book-constant > span {
+  color: #c0d1c8;
+  font-size: 11px;
+}
+
+.formula-book-constant code {
+  margin-top: 3px;
+  color: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.formula-book-categories {
+  display: grid;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.formula-book-category {
+  padding: clamp(17px, 2.5vw, 27px);
+  border: 1px solid var(--exam-line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .72);
+}
+
+.formula-book-category-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.formula-book-category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  color: var(--exam-accent);
+  background: #e7f0e9;
+}
+
+.formula-book-category-header h3 {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.formula-book-category-header p {
+  margin: 4px 0 0;
+  color: var(--exam-muted);
+  font-size: 12px;
+}
+
+.formula-book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  align-items: start;
+}
+
+.formula-book-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e1e9e3;
+  border-radius: 11px;
+  background: var(--exam-paper);
+}
+
+.formula-book-formula {
+  display: block;
+  min-height: 48px;
+  padding: 12px 13px;
+  border-left: 3px solid var(--exam-accent);
+  border-radius: 5px;
+  color: var(--exam-ink);
+  background: #f0f5ef;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.formula-book-details {
+  display: grid;
+  gap: 13px;
+  margin: 15px 0 0;
+}
+
+.formula-book-details > div {
+  display: grid;
+  gap: 3px;
+}
+
+.formula-book-details dt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--exam-accent-dark);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.formula-book-details dd {
+  margin: 0;
+  color: #53665d;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.formula-book-trap {
+  padding-top: 11px;
+  border-top: 1px dashed var(--exam-line);
+}
+
+.formula-book-trap dt {
+  color: #8a684b;
+}
+
+.formula-book-lessons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.formula-book-lessons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #cbdcd2;
+  border-radius: 8px;
+  color: var(--exam-accent-dark);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.formula-book-lessons button:hover {
+  color: #fff;
+  background: var(--exam-accent);
+}
+
+.formula-book-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 23px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  color: #6d624e;
+  background: #f5f0e5;
+}
+
+.formula-book-note svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.formula-book-note p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Exam trainer */
+.exam-trainer {
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 43px);
+  border: 1px solid var(--exam-line);
+  border-radius: 22px;
+  background: var(--exam-cream);
+  box-shadow: 0 16px 45px rgba(23, 60, 53, .06);
+}
+
+.exam-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.exam-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 5px;
+}
+
+.exam-instructions {
+  margin-top: 25px;
+  padding: 15px 18px;
+  border: 1px solid #e2e9df;
+  border-radius: 11px;
+  background: #f4f6ef;
+}
+
+.exam-instructions > strong {
+  color: var(--exam-accent-dark);
+  font-size: 12px;
+}
+
+.exam-instructions ul {
+  display: grid;
+  gap: 3px;
+  margin: 7px 0 0;
+  padding-left: 18px;
+  color: var(--exam-muted);
+  font-size: 12px;
+}
+
+.exam-status {
+  margin-top: 20px;
+  padding: 17px 19px;
+  border: 1px solid var(--exam-line);
+  border-radius: 12px;
+  background: var(--exam-paper);
+}
+
+.exam-status-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--exam-muted);
+  font-size: 11px;
+}
+
+.exam-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.exam-status-label {
+  display: block;
+  color: var(--exam-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.exam-score-row > div:first-child strong {
+  display: block;
+  margin-top: 1px;
+  color: var(--exam-ink);
+  font-family: 'Manrope', sans-serif;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.exam-pass-info {
+  text-align: right;
+}
+
+.exam-pass-info span,
+.exam-pass-info strong {
+  display: block;
+}
+
+.exam-pass-info span {
+  color: var(--exam-muted);
+  font-size: 11px;
+}
+
+.exam-pass-info strong {
+  margin-top: 2px;
+  color: var(--exam-accent-dark);
+  font-size: 12px;
+}
+
+.exam-progress {
+  height: 7px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e8eeea;
+}
+
+.exam-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--exam-accent);
+  transition: width .25s ease;
+}
+
+.exam-result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 18px 20px;
+  border: 1px solid #c7ddcf;
+  border-radius: 12px;
+  background: #edf6ef;
+}
+
+.exam-result.is-not-passed {
+  border-color: #e7d4bd;
+  background: #fbf3e9;
+}
+
+.exam-result-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--exam-accent);
+}
+
+.exam-result.is-not-passed .exam-result-icon {
+  background: #a77b50;
+}
+
+.exam-result h3 {
+  margin: 2px 0 3px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.exam-result p {
+  margin: 0;
+  color: var(--exam-muted);
+  font-size: 12px;
+}
+
+.exam-result-restart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 8px 11px;
+  border: 1px solid #c7ddcf;
+  border-radius: 8px;
+  color: var(--exam-accent-dark);
+  background: rgba(255, 255, 255, .65);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.exam-questions {
+  display: grid;
+  gap: 17px;
+  margin-top: 23px;
+}
+
+.exam-question {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--exam-line);
+  border-radius: 14px;
+  background: var(--exam-paper);
+}
+
+.exam-question-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.exam-question-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
+  color: var(--exam-accent-dark);
+  background: #e8f0e9;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.exam-question-category {
+  display: block;
+  color: var(--exam-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+
+.exam-question-header h3 {
+  margin: 3px 0 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.exam-type-badge {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: #526c60;
+  background: #edf3ee;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+
+.exam-type-badge.is-open {
+  color: #806447;
+  background: #f6efe4;
+}
+
+.exam-prompt {
+  margin: 17px 0;
+  color: #465c52;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.exam-answer-form,
+.exam-open-answer {
+  display: grid;
+  gap: 13px;
+}
+
+.exam-options {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.exam-radio-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 43px;
+  padding: 11px 12px;
+  border: 1px solid #e0e8e2;
+  border-radius: 8px;
+  color: #53685d;
+  background: #fcfdfb;
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.exam-radio-label:hover {
+  border-color: #b4ccbe;
+  background: #f5f9f5;
+}
+
+.exam-radio-label.is-selected {
+  border-color: #8fb6a2;
+  color: var(--exam-ink);
+  background: #eef6f0;
+}
+
+.exam-radio-label.is-correct {
+  border-color: #79aa8d;
+  background: #edf7ee;
+}
+
+.exam-radio-label.is-wrong {
+  border-color: #d4a58c;
+  background: #fff3ec;
+}
+
+.exam-radio-label input,
+.exam-self-option input {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 1px 0 0;
+  accent-color: var(--exam-accent);
+}
+
+.exam-option-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: -1px;
+  border-radius: 50%;
+  color: var(--exam-accent-dark);
+  background: #e6eee8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.exam-radio-label.is-correct .exam-option-marker {
+  color: #fff;
+  background: var(--exam-accent);
+}
+
+.exam-field-label {
+  display: block;
+  color: var(--exam-ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.exam-field-label span {
+  color: var(--exam-muted);
+  font-weight: 400;
+}
+
+.exam-input-row {
+  display: flex;
+  align-items: stretch;
+  max-width: 440px;
+  overflow: hidden;
+  border: 1px solid #cfddd4;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.exam-input-row:focus-within {
+  outline: 3px solid #b4d2c1;
+  outline-offset: 2px;
+}
+
+.exam-input-row input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px 12px;
+  border: 0;
+  outline: 0;
+  color: var(--exam-ink);
+  background: transparent;
+}
+
+.exam-input-row input::placeholder,
+.exam-open-answer textarea::placeholder {
+  color: #9aa9a0;
+}
+
+.exam-input-unit {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0 12px;
+  border-left: 1px solid var(--exam-line);
+  color: var(--exam-muted);
+  background: #f5f8f4;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.exam-field-hint {
+  display: block;
+  color: var(--exam-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.exam-check-button,
+.exam-finish-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  width: fit-content;
+  padding: 9px 15px;
+  border: 1px solid var(--exam-ink);
+  border-radius: 8px;
+  color: #fff;
+  background: var(--exam-ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.exam-check-button:hover,
+.exam-finish-button:hover {
+  background: var(--exam-accent-dark);
+}
+
+.exam-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 12px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.exam-feedback > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.exam-feedback strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.exam-feedback p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.exam-feedback.is-correct {
+  color: #315e47;
+  background: #edf7ee;
+}
+
+.exam-feedback.is-wrong {
+  color: #85543d;
+  background: #fff2e9;
+}
+
+.exam-feedback.is-empty {
+  color: #766144;
+  background: #faf3e8;
+}
+
+.exam-correct-answer {
+  margin-bottom: 5px !important;
+  font-weight: 650;
+}
+
+.exam-open-answer textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid #cfddd4;
+  border-radius: 8px;
+  color: var(--exam-ink);
+  background: #fdfefc;
+  line-height: 1.55;
+}
+
+.exam-solution-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  min-height: 40px;
+  padding: 8px 0;
+  border: 0;
+  color: var(--exam-accent-dark);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.exam-solution-toggle:hover {
+  color: var(--exam-ink);
+  text-decoration: underline;
+}
+
+.exam-solution {
+  padding: 14px 15px;
+  border-left: 3px solid #8fb6a2;
+  border-radius: 5px;
+  background: #f0f6ef;
+}
+
+.exam-solution strong {
+  color: var(--exam-accent-dark);
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.exam-solution p {
+  margin: 6px 0 0;
+  color: #4e6458;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.exam-self-assessment {
+  display: grid;
+  gap: 7px;
+  margin: 3px 0 0;
+  padding: 13px;
+  border: 1px solid var(--exam-line);
+  border-radius: 9px;
+}
+
+.exam-self-assessment legend {
+  padding: 0 5px;
+  color: var(--exam-muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.exam-self-option {
+  min-height: 35px;
+  padding: 7px 9px;
+  background: #fff;
+}
+
+.exam-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-top: 25px;
+  padding-top: 21px;
+  border-top: 1px solid var(--exam-line);
+}
+
+.exam-footer p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--exam-muted);
+  font-size: 11px;
+}
+
+.exam-finish-button {
+  flex: 0 0 auto;
+  min-height: 47px;
+  padding-inline: 19px;
+}
+
+.exam-result-note {
+  max-width: 230px;
+  color: var(--exam-accent-dark);
+  font-size: 11px;
+  text-align: right;
+}
+
+.exam-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .formula-book,
+  .exam-trainer {
+    width: min(100% - 24px, 1080px);
+    padding: 20px 16px;
+    border-radius: 15px;
+  }
+
+  .formula-book-header,
+  .exam-hero {
+    display: grid;
+    gap: 18px;
+  }
+
+  .formula-book-print,
+  .exam-formula-button,
+  .exam-restart-button {
+    width: fit-content;
+  }
+
+  .exam-hero-actions {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .formula-book-constant-grid,
+  .formula-book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .formula-book-section-label,
+  .exam-status-topline {
+    display: grid;
+    gap: 3px;
+  }
+
+  .exam-question-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .exam-type-badge {
+    margin-left: 47px;
+  }
+
+  .exam-result,
+  .exam-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .exam-result-restart {
+    margin-left: 0;
+  }
+
+  .exam-finish-button {
+    width: 100%;
+  }
+
+  .exam-result-note {
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (max-width: 430px) {
+  .formula-book-constants {
+    padding: 15px;
+  }
+
+  .formula-book-category {
+    padding: 14px;
+  }
+
+  .formula-book-card {
+    padding: 13px;
+  }
+
+  .exam-score-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .exam-pass-info {
+    text-align: left;
+  }
+
+  .exam-input-row {
+    max-width: none;
+  }
+
+  .exam-check-button {
+    width: 100%;
+  }
+}
+
+@media print {
+  .formula-book {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .formula-book-print,
+  .formula-book-lessons {
+    display: none !important;
+  }
+
+  .formula-book-header,
+  .formula-book-category,
+  .formula-book-card {
+    break-inside: avoid;
+  }
+
+  .formula-book-constants {
+    color: #173c35;
+    background: #fff;
+    border: 1px solid #dce5df;
+  }
+
+  .formula-book-section-label small,
+  .formula-book-constant > span,
+  .formula-book-constant code {
+    color: #173c35;
+  }
+
+  .formula-book-constant strong {
+    color: #3f7463;
+  }
+}
